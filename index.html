@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luke 🐧 / Jeremy 🐣 週課表</title>
+<style>
+  @font-face {
+    font-family: 'BpmfIansui';
+    src: url('fonts/BpmfIansui-Regular.ttf') format('truetype');
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    /* Luke：深藍（男孩配色，灰階下為中深灰） */
+    --blue: #15518C;
+    --blue-dark: #0B3B66;
+    --blue-bg: #DDE9F5;
+    --blue-soft: #F2F6FA;
+    /* Jeremy：深綠（男孩配色，灰階下為中深灰） */
+    --green: #1F6B3A;
+    --green-dark: #14502A;
+    --green-bg: #E2EFE4;
+    --green-soft: #F4F8F4;
+    --ink: #2B2B2B;
+  }
+
+  body {
+    font-family: "微軟正黑體", "Microsoft JhengHei", "Segoe UI Emoji", sans-serif;
+    color: var(--ink);
+    background: #ddd;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 10mm 8mm;
+    background: #fff;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* 小朋友看的第一、二頁使用注音字型（Child-Math 同款 BpmfIansui）
+     注意：font-family 列表中不可含 "Microsoft JhengHei"/"微軟正黑體"，
+     否則 Chromium 會跳過注音字型改用微軟正黑體。 */
+  .page-luke, .page-jeremy {
+    font-family: "BpmfIansui", "Segoe UI Emoji", sans-serif;
+  }
+
+  /* ---------- Header ---------- */
+  .header {
+    text-align: center;
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+  }
+  .page-luke .header { background: linear-gradient(135deg, var(--blue-bg), var(--blue-soft)); border: 3px solid var(--blue); }
+  .page-jeremy .header { background: linear-gradient(135deg, var(--green-bg), var(--green-soft)); border: 3px solid var(--green); }
+
+  .header h1 {
+    font-size: 26px;
+    color: var(--blue-dark);
+    letter-spacing: 1px;
+  }
+  .page-jeremy .header h1 { color: var(--green-dark); }
+
+  .week-line {
+    margin-top: 6px;
+    font-size: 15px;
+    color: #555;
+    background: #fff;
+    display: inline-block;
+    padding: 3px 18px;
+    border-radius: 20px;
+    border: 1.5px dashed #bbb;
+  }
+
+  /* ---------- Day cards ---------- */
+  .days {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    flex: 1;
+  }
+
+  .day {
+    border-radius: 14px;
+    padding: 8px 9px;
+    display: flex;
+    flex-direction: column;
+  }
+  .page-luke .day { background: var(--blue-bg); border: 2px solid #9BBBDC; }
+  .page-jeremy .day { background: var(--green-bg); border: 2px solid #A9C8B1; }
+
+  .day-head {
+    font-size: 18px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .page-luke .day-head { color: var(--blue-dark); }
+  .page-jeremy .day-head { color: var(--green-dark); }
+
+  .stamp {
+    font-size: 12px;
+    color: #fff;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .page-luke .stamp { background: var(--blue); }
+  .page-jeremy .stamp { background: var(--green); }
+
+  .task {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    padding: 4px 2px;
+    border-bottom: 1px dashed rgba(0,0,0,.15);
+    line-height: 1.3;
+  }
+  .task:last-child { border-bottom: none; }
+  .task .box {
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .free { font-weight: 700; }
+  .page-luke .free { color: var(--blue); }
+  .page-jeremy .free { color: var(--green); }
+
+  /* ---------- Points ---------- */
+  .points {
+    margin-top: 12px;
+    border-radius: 14px;
+    padding: 12px 16px;
+  }
+  .page-luke .points { background: var(--blue-soft); border: 2.5px solid var(--blue); }
+  .page-jeremy .points { background: var(--green-soft); border: 2.5px solid var(--green); }
+
+  .points h2 { font-size: 18px; margin-bottom: 8px; }
+  .page-luke .points h2 { color: var(--blue-dark); }
+  .page-jeremy .points h2 { color: var(--green-dark); }
+
+  .points-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    font-size: 15px;
+  }
+  .points-item { padding: 6px 0; }
+  .points-item .label { color: #666; font-size: 13px; }
+  .points-item .fill {
+    margin-top: 3px;
+    display: inline-block;
+    border-bottom: 1.5px solid #999;
+    min-width: 90px;
+    font-size: 14px;
+    padding: 0 4px;
+    color: transparent;
+  }
+  .points-item .fill.short { min-width: 60px; }
+  .points-rule {
+    grid-column: 1 / -1;
+    background: #fff;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 14px;
+    color: #555;
+    border: 1px solid #ccc;
+  }
+
+  /* ---------- Page 3 ---------- */
+  .page-note h2 {
+    font-size: 18px;
+    color: var(--blue-dark);
+    border-left: 6px solid var(--blue);
+    padding-left: 10px;
+    margin: 14px 0 8px;
+  }
+  .note-card {
+    background: #f7f8fa;
+    border: 1px solid #d5d9e0;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+  .note-card h3 { font-size: 14px; color: var(--blue-dark); margin-bottom: 6px; }
+  .note-card ul { padding-left: 18px; }
+  .note-card li { font-size: 13px; line-height: 1.55; margin-bottom: 3px; }
+  .note-card .tag {
+    display: inline-block;
+    background: var(--blue);
+    color: #fff;
+    font-size: 12px;
+    border-radius: 8px;
+    padding: 1px 8px;
+    margin-right: 6px;
+  }
+  .suggest li strong { color: var(--blue-dark); }
+
+  .intro-line {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  /* ---------- Print ---------- */
+  @media print {
+    body { background: #fff; }
+    .page {
+      margin: 0;
+      width: 210mm;
+      min-height: 297mm;
+      box-shadow: none;
+    }
+  }
+  @page { size: A4 portrait; margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1: LUKE ============ -->
+<div class="page page-luke">
+  <div class="header">
+    <h1>📅 Luke 🐧 週課表</h1>
+    <div class="week-line">第 ______ 週（日期：______ / ______ ～ ______ / ______）</div>
+  </div>
+
+  <div class="days">
+    <div class="day">
+      <div class="day-head">週一 <span class="stamp">蓋章</span></div>
+      <div class="task"><span class="box">⬜</span>數學(和爸爸)</div>
+      <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+    </div>
+    <div class="day">
+      <div class="day-head">週二 <span class="stamp">蓋章</span></div>
+      <div class="task"><span class="box">⬜</span>Horizons Phonics &amp; Reading</div>
+      <div class="task"><span class="box">⬜</span>Phonics L2</div>
+      <div class="task"><span class="box">⬜</span>英文繪本</div>
+      <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+    </div>
+    <div class="day">
+      <div class="day-head">週三 <span class="stamp">蓋章</span></div>
+      <div class="task"><span class="box">⬜</span>Horizons 數學</div>
+      <div class="task"><span class="box">⬜</span>Tr. Alan 作業</div>
+      <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+    </div>
+    <div class="day">
+      <div class="day-head">週四 <span class="stamp">蓋章</span></div>
+      <div class="task"><span class="box">⬜</span>國語講義內的練習</div>
+      <div class="task"><span class="box">⬜</span>英文繪本</div>
+      <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+    </div>
+    <div class="day">
+      <div class="day-head">週五 <span class="stamp">蓋章</span></div>
+      <div class="task"><span class="box">⬜</span>Family and Friends(課文+習作)</div>
+      <div class="task"><span class="box">⬜</span>Handwriting practice book</div>
+      <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+    </div>
+    <div class="day">
+      <div class="day-head">週六 <span class="stamp">蓋章</span></div>
+      <div class="task"><span class="box">⬜</span>寫字練習</div>
+      <div class="task"><span class="box">⬜</span>閱讀測驗</div>
+      <div class="task"><span class="box">⬜</span>英文繪本</div>
+    </div>
+    <div class="day">
+      <div class="day-head">週日 <span class="stamp">蓋章</span></div>
+      <div class="task"><span class="box">⬜</span>數學(和爸爸)</div>
+      <div class="task"><span class="box">⬜</span>Tr. Alan 作業(或英文繪本)</div>
+      <div class="task"><span class="box">⬜</span>課外讀物</div>
+    </div>
+  </div>
+
+  <div class="points">
+    <h2>🏆 Luke 本週集點與紀錄</h2>
+    <div class="points-grid">
+      <div class="points-item">
+        <div class="label">本週實得點數</div>
+        <span class="fill">＿＿＿＿＿</span> 點 / 滿分 7 點
+      </div>
+      <div class="points-item">
+        <div class="label">本週獲得獎勵</div>
+        <span class="fill">＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span>
+      </div>
+      <div class="points-item" style="grid-column:1/-1">
+        <div class="label">媽媽的心得紀錄</div>
+        <span class="fill" style="min-width:100%;display:block">＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span>
+      </div>
+      <div class="points-rule">💡 集點規則：一天完成所有任務可得 <b>1 點</b>，一週滿分 <b>7 點</b>。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE 2: JEREMY ============ -->
+<div class="page page-jeremy">
+  <div class="header">
+    <h1>📅 Jeremy 🐣 週課表</h1>
+    <div class="week-line">第 ______ 週（日期：______ / ______ ～ ______ / ______）</div>
+  </div>
+
+  <div class="days">
+    <div class="day">
+      <div class="day-head">週一 <span class="stamp">蓋章</span></div>
+      <div class="task"><span class="box">⬜</span>數學</div>
+      <div class="task"><span class="box">⬜</span>英文繪本</div>
+      <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+    </div>
+    <div class="day">
+      <div class="day-head">週二 <span class="stamp">蓋章</span></div>
+      <div class="task free"><span class="box">🍀</span>安排閱讀或自由休息時間</div>
+      <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+    </div>
+    <div class="day">
+      <div class="day-head">週三 <span class="stamp">蓋章</span></div>
+      <div class="task"><span class="box">⬜</span>Literacy(紅本)</div>
+      <div class="task"><span class="box">⬜</span>Phonetic(黃本)</div>
+      <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+    </div>
+    <div class="day">
+      <div class="day-head">週四 <span class="stamp">蓋章</span></div>
+      <div class="task"><span class="box">⬜</span>英文繪本</div>
+      <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+    </div>
+    <div class="day">
+      <div class="day-head">週五 <span class="stamp">蓋章</span></div>
+      <div class="task"><span class="box">⬜</span>中文繪本</div>
+      <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+    </div>
+    <div class="day">
+      <div class="day-head">週六 <span class="stamp">蓋章</span></div>
+      <div class="task"><span class="box">⬜</span>Family and Friends + Writing(綠本)</div>
+    </div>
+    <div class="day">
+      <div class="day-head">週日 <span class="stamp">蓋章</span></div>
+      <div class="task"><span class="box">⬜</span>學校作業</div>
+      <div class="task"><span class="box">⬜</span>中文繪本</div>
+    </div>
+  </div>
+
+  <div class="points">
+    <h2>🏆 Jeremy 本週集點與紀錄</h2>
+    <div class="points-grid">
+      <div class="points-item">
+        <div class="label">本週實得點數</div>
+        <span class="fill">＿＿＿＿＿</span> 點 / 滿分 7 點
+      </div>
+      <div class="points-item">
+        <div class="label">本週獲得獎勵</div>
+        <span class="fill">＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span>
+      </div>
+      <div class="points-item" style="grid-column:1/-1">
+        <div class="label">媽媽的心得紀錄</div>
+        <span class="fill" style="min-width:100%;display:block">＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span>
+      </div>
+      <div class="points-rule">💡 集點規則：一天完成所有任務可得 <b>1 點</b>，一週滿分 <b>7 點</b>。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE 3: OBSERVATIONS + AI NOTES (FOR PARENTS) ============ -->
+<div class="page page-note">
+  <div class="header" style="background:#eef1f5;border:3px solid #c3cbd6;padding:8px 16px;margin-bottom:8px;">
+    <h1 style="color:#444;font-size:20px;">📋 課表觀察重點與 AI 分析建議（給爸爸媽媽）</h1>
+  </div>
+
+  <div class="intro-line">這頁不印給小朋友看，是給家長的整理與參考。內容源自原課表檔案的結構觀察，加上 AI 提出的每週檢視建議。</div>
+
+  <h2>🧐 原檔內容觀察</h2>
+
+  <div class="note-card">
+    <h3><span class="tag">差異化</span>Luke 與 Jeremy 的任務設計明顯分級</h3>
+    <ul>
+      <li>Luke 🐧 偏<b>英文教材主線</b>：Horizons Phonics &amp; Reading、Phonics L2、Horizons 數學、Family and Friends（課文+習作）、Handwriting practice book。</li>
+      <li>Jeremy 🐣 偏<b>基礎啟蒙</b>：Literacy（紅本）、Phonetic（黃本）、Family and Friends + Writing（綠本），且週二刻意保留 <b>🍀 自由休息日</b>。</li>
+      <li>兩人都固定含 <b>🎹 鋼琴練習</b> 與 <b>英文繪本</b>，顯示鋼琴與閱讀是家庭共同的每日核心。</li>
+    </ul>
+  </div>
+
+  <div class="note-card">
+    <h3><span class="tag">彈性</span>任務中有刻意保留的緩衝設計</h3>
+    <ul>
+      <li>Luke 週日「Tr. Alan 作業 <b>（或英文繪本）</b>」——提供替代選項，避免當天負荷過重。</li>
+      <li>Jeremy 週二「安排閱讀或自由休息時間」——不是空白，而是<b>讓孩子自己選擇</b>，培養自主性。</li>
+      <li>週六 Luke 無鋼琴練習、Jeremy 僅一項任務，週末節奏相對輕。</li>
+    </ul>
+  </div>
+
+  <div class="note-card">
+    <h3><span class="tag">機制</span>集點獎勵制度設計良好</h3>
+    <ul>
+      <li>規則單純：<b>一天完成所有任務＝1 點</b>，滿分 7 點，孩子容易理解。</li>
+      <li>「蓋章」欄位＋「獲得獎勵」欄位，建立<b>即時回饋</b>與<b>延遲滿足</b>的搭配。</li>
+    </ul>
+  </div>
+
+  <h2>🤖 AI 分析建議</h2>
+
+  <div class="note-card suggest">
+    <h3>每週檢視 3 分鐘版本</h3>
+    <ul>
+      <li><strong>只看「連續未完成」</strong>：若同一任務連續 2 週以上沒打勾，優先檢討是否該任務難度過高，而非要求孩子硬撐。</li>
+      <li><strong>點數 vs 心情平衡</strong>：滿分 7 點達不到時，先看是「任務太多」還是「某一天特別難」，單獨調整那一天即可。</li>
+      <li><strong>替代選項的使用</strong>：若 Luke 週日常選「英文繪本」而非「Tr. Alan 作業」，表示當週體力已到極限，可考慮把作業挪到週六。</li>
+    </ul>
+  </div>
+
+  <div class="note-card suggest">
+    <h3>制度優化方向（可選）</h3>
+    <ul>
+      <li><strong>加「Bonus 點」</strong>：如主動閱讀額外繪本、幫忙家事，額外 +1 點，激勵自發行為。</li>
+      <li><strong>獎勵選單化</strong>：把「獲得獎勵」改成讓孩子從 3 個選項中挑一個（如 30 分鐘桌遊／挑一本新書／吃點心），更有參與感。</li>
+      <li><strong>週末保留完整休息</strong>：目前週六已偏輕，建議維持，避免把「七天全排滿」變成壓力來源。</li>
+    </ul>
+  </div>
+
+  <div class="note-card suggest">
+    <h3>提醒</h3>
+    <ul>
+      <li>本頁僅供參考，實際安排請以孩子的反應與家庭作息為主。</li>
+      <li>若列印給小朋友，請只印第 1、2 頁（或使用瀏覽器的「列印頁面範圍」）。</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>
