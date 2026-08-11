@@ -101,9 +101,6 @@
   .day-head {
     font-size: 18px;
     font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     margin-bottom: 6px;
   }
   .page-luke .day-head { color: var(--blue-dark); }
@@ -121,7 +118,7 @@
 
   .task {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 6px;
     font-size: 13.5px;
     padding: 4px 2px;
@@ -135,10 +132,30 @@
     flex-shrink: 0;
     user-select: none;
   }
+  .task-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+  }
+  .task-note {
+    font-size: 11.5px;
+    color: #777;
+  }
 
   .free { font-weight: 700; }
   .page-luke .free { color: var(--blue); }
   .page-jeremy .free { color: var(--green); }
+
+  /* 蓋章區：緊接任務下方，下方空白留給小孩蓋章 */
+  .stamp-zone {
+    margin-top: 6px;
+    flex: 1;
+    border-top: 1px dashed rgba(0,0,0,.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 6px;
+  }
 
   /* ---------- Points ---------- */
   .points {
@@ -241,46 +258,53 @@
 
   <div class="days">
     <div class="day">
-      <div class="day-head">週一 <span class="stamp">蓋章</span></div>
-      <div class="task"><span class="box">⬜</span>數學(和爸爸)</div>
+      <div class="day-head">週一</div>
+      <div class="task"><span class="box">⬜</span><span class="task-text"><span>數學</span><span class="task-note">(和爸爸)</span></span></div>
       <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+      <div class="stamp-zone"><span class="stamp">蓋章</span></div>
     </div>
     <div class="day">
-      <div class="day-head">週二 <span class="stamp">蓋章</span></div>
+      <div class="day-head">週二</div>
       <div class="task"><span class="box">⬜</span>Horizons Phonics &amp; Reading</div>
       <div class="task"><span class="box">⬜</span>Phonics L2</div>
       <div class="task"><span class="box">⬜</span>英文繪本</div>
       <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+      <div class="stamp-zone"><span class="stamp">蓋章</span></div>
     </div>
     <div class="day">
-      <div class="day-head">週三 <span class="stamp">蓋章</span></div>
+      <div class="day-head">週三</div>
       <div class="task"><span class="box">⬜</span>Horizons 數學</div>
       <div class="task"><span class="box">⬜</span>Tr. Alan 作業</div>
       <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+      <div class="stamp-zone"><span class="stamp">蓋章</span></div>
     </div>
     <div class="day">
-      <div class="day-head">週四 <span class="stamp">蓋章</span></div>
+      <div class="day-head">週四</div>
       <div class="task"><span class="box">⬜</span>國語講義內的練習</div>
       <div class="task"><span class="box">⬜</span>英文繪本</div>
       <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+      <div class="stamp-zone"><span class="stamp">蓋章</span></div>
     </div>
     <div class="day">
-      <div class="day-head">週五 <span class="stamp">蓋章</span></div>
-      <div class="task"><span class="box">⬜</span>Family and Friends(課文+習作)</div>
+      <div class="day-head">週五</div>
+      <div class="task"><span class="box">⬜</span><span class="task-text"><span>Family and Friends</span><span class="task-note">(課文+習作)</span></span></div>
       <div class="task"><span class="box">⬜</span>Handwriting practice book</div>
       <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+      <div class="stamp-zone"><span class="stamp">蓋章</span></div>
     </div>
     <div class="day">
-      <div class="day-head">週六 <span class="stamp">蓋章</span></div>
+      <div class="day-head">週六</div>
       <div class="task"><span class="box">⬜</span>寫字練習</div>
       <div class="task"><span class="box">⬜</span>閱讀測驗</div>
       <div class="task"><span class="box">⬜</span>英文繪本</div>
+      <div class="stamp-zone"><span class="stamp">蓋章</span></div>
     </div>
     <div class="day">
-      <div class="day-head">週日 <span class="stamp">蓋章</span></div>
-      <div class="task"><span class="box">⬜</span>數學(和爸爸)</div>
-      <div class="task"><span class="box">⬜</span>Tr. Alan 作業(或英文繪本)</div>
+      <div class="day-head">週日</div>
+      <div class="task"><span class="box">⬜</span><span class="task-text"><span>數學</span><span class="task-note">(和爸爸)</span></span></div>
+      <div class="task"><span class="box">⬜</span><span class="task-text"><span>Tr. Alan 作業</span><span class="task-note">(或英文繪本)</span></span></div>
       <div class="task"><span class="box">⬜</span>課外讀物</div>
+      <div class="stamp-zone"><span class="stamp">蓋章</span></div>
     </div>
   </div>
 
@@ -313,40 +337,47 @@
 
   <div class="days">
     <div class="day">
-      <div class="day-head">週一 <span class="stamp">蓋章</span></div>
+      <div class="day-head">週一</div>
       <div class="task"><span class="box">⬜</span>數學</div>
       <div class="task"><span class="box">⬜</span>英文繪本</div>
       <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+      <div class="stamp-zone"><span class="stamp">蓋章</span></div>
     </div>
     <div class="day">
-      <div class="day-head">週二 <span class="stamp">蓋章</span></div>
+      <div class="day-head">週二</div>
       <div class="task free"><span class="box">🍀</span>安排閱讀或自由休息時間</div>
       <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+      <div class="stamp-zone"><span class="stamp">蓋章</span></div>
     </div>
     <div class="day">
-      <div class="day-head">週三 <span class="stamp">蓋章</span></div>
-      <div class="task"><span class="box">⬜</span>Literacy(紅本)</div>
-      <div class="task"><span class="box">⬜</span>Phonetic(黃本)</div>
+      <div class="day-head">週三</div>
+      <div class="task"><span class="box">⬜</span><span class="task-text"><span>Literacy</span><span class="task-note">(紅本)</span></span></div>
+      <div class="task"><span class="box">⬜</span><span class="task-text"><span>Phonetic</span><span class="task-note">(黃本)</span></span></div>
       <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+      <div class="stamp-zone"><span class="stamp">蓋章</span></div>
     </div>
     <div class="day">
-      <div class="day-head">週四 <span class="stamp">蓋章</span></div>
+      <div class="day-head">週四</div>
       <div class="task"><span class="box">⬜</span>英文繪本</div>
       <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+      <div class="stamp-zone"><span class="stamp">蓋章</span></div>
     </div>
     <div class="day">
-      <div class="day-head">週五 <span class="stamp">蓋章</span></div>
+      <div class="day-head">週五</div>
       <div class="task"><span class="box">⬜</span>中文繪本</div>
       <div class="task"><span class="box">⬜</span>🎹 鋼琴練習</div>
+      <div class="stamp-zone"><span class="stamp">蓋章</span></div>
     </div>
     <div class="day">
-      <div class="day-head">週六 <span class="stamp">蓋章</span></div>
-      <div class="task"><span class="box">⬜</span>Family and Friends + Writing(綠本)</div>
+      <div class="day-head">週六</div>
+      <div class="task"><span class="box">⬜</span><span class="task-text"><span>Family and Friends + Writing</span><span class="task-note">(綠本)</span></span></div>
+      <div class="stamp-zone"><span class="stamp">蓋章</span></div>
     </div>
     <div class="day">
-      <div class="day-head">週日 <span class="stamp">蓋章</span></div>
+      <div class="day-head">週日</div>
       <div class="task"><span class="box">⬜</span>學校作業</div>
       <div class="task"><span class="box">⬜</span>中文繪本</div>
+      <div class="stamp-zone"><span class="stamp">蓋章</span></div>
     </div>
   </div>
 
